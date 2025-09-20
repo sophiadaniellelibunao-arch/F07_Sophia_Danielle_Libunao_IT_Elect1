@@ -1,33 +1,26 @@
 import React, { useState } from 'react';
 import { View, Text, Button, StyleSheet } from 'react-native';
 
-export default function ColorChangerApp() {
-  const [bgColor, setBgColor] = useState('white');
+const CounterApp = () => {
+  const [count, setCount] = useState(0);
 
   return (
-    <View style={[styles.container, { backgroundColor: bgColor }]}>
-      <Text style={styles.title}>Color Changer App</Text>
-      <Button title="White" onPress={() => setBgColor('white')} />
-      <Button title="Light Blue" onPress={() => setBgColor('lightblue')} />
-      <Button title="Light Green" onPress={() => setBgColor('lightgreen')} />
+    <View style={styles.container}>
+      <Text style={styles.title}>Counter App</Text>
+      <Text style={styles.count}>{count}</Text>
+      <View style={styles.buttonContainer}>
+        <Button title="Increment" onPress={() => setCount(count + 1)} />
+        <Button title="Decrement" onPress={() => setCount(count - 1)} />
+      </View>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
-  container: {
-    width: '100%',
-    padding: 20,
-    alignItems: 'center',
-    marginTop: 20,
-    borderRadius: 10,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 10,
-  },
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  title: { fontSize: 24, marginBottom: 20 },
+  count: { fontSize: 32, marginVertical: 20 },
+  buttonContainer: { flexDirection: 'row', gap: 20 },
 });
 
-
-
+export default CounterApp;
